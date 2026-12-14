@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おしゃれ関係　忘年会（場合によっては新年会）特設ページ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14061f">
+<meta property="og:title" content="おしゃれ関係　忘年会（場合によっては新年会）特設ページ">
+<meta property="og:description" content="矢野・村上・三浦、3人だけの特設ページ。日程とお店はここで決める。">
+<meta property="og:image" content="https://choppermoon1623-tech.github.io/oshare-bounenkai/img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --ink:#14061f; --ink2:#1f0b33; --violet:#3b1466; --magenta:#ff3ea5; --mint:#5cffd6; --gold:#ffd36b;
+  --paper:#fff6ea; --text:#f7eefc; --muted:#c9b6dc; --line:rgba(255,255,255,.14);
+  --yano:#ffcf4a; --murakami:#4dffc3; --miura:#ff7eb6;
+  --r:20px; --safe-b:env(safe-area-inset-bottom,0px);
+  --serif:"Zen Old Mincho",serif; --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;padding-bottom:calc(78px + var(--safe-b))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(120% 60% at 50% -10%,#4a1a7a 0%,transparent 60%),
+             radial-gradient(80% 50% at 100% 100%,rgba(255,62,165,.18),transparent 70%),
+             radial-gradient(60% 40% at 0% 70%,rgba(92,255,214,.10),transparent 70%),var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--mint)}
+img{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== 入口（合言葉・名乗り） ===== */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(90% 70% at 50% 30%,#3d1468,#0c0414 75%);overflow:auto}
+.overlay[hidden]{display:none}
+.gate-card{width:min(420px,100%);text-align:center}
+.gate-ball{font-size:72px;animation:spin 6s linear infinite;display:inline-block;filter:drop-shadow(0 0 24px #ff3ea588)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gate-card h1{font-family:var(--display);font-size:clamp(34px,10vw,48px);line-height:1.1;margin:.2em 0;
+  background:linear-gradient(100deg,var(--gold),var(--magenta) 50%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-card p{color:var(--muted);margin:.4em 0 1.2em}
+.gate-row{display:flex;gap:8px}
+.gate-row input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#0006;font-size:18px}
+.gate-row input:focus{outline:none;border-color:var(--mint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;padding:10px 20px;border-radius:999px;border:0;
+  font-weight:900;background:linear-gradient(135deg,var(--magenta),#b13cff);color:#fff;box-shadow:0 6px 0 #6b1356,0 10px 24px #ff3ea544;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6b1356}
+.btn.sub{background:#ffffff14;box-shadow:inset 0 0 0 2px var(--line);color:var(--text)}
+.btn.gold{background:linear-gradient(135deg,#ffe28f,#ffb23f);color:#3a1d00;box-shadow:0 6px 0 #8a5300,0 10px 24px #ffb23f55}
+.btn.small{min-height:40px;padding:6px 14px;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.err{color:#ff8aa8;min-height:1.6em;margin-top:8px;font-weight:700}
+
+.who h2{font-family:var(--serif);font-size:26px;margin:0 0 4px}
+.who-list{display:grid;gap:14px;margin-top:18px}
+.who-btn{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:22px;border:2px solid var(--line);
+  background:linear-gradient(120deg,#ffffff10,#ffffff04);text-align:left;transition:transform .15s,border-color .15s}
+.who-btn:hover,.who-btn:focus-visible{transform:scale(1.02);border-color:var(--c)}
+.who-btn img{width:84px;height:84px;object-fit:contain;border-radius:18px;background:radial-gradient(circle,#ffffff22,transparent 70%)}
+.who-btn b{font-family:var(--display);font-size:28px;color:var(--c);display:block;line-height:1.1}
+.who-btn small{color:var(--muted)}
+
+/* ===== ヒーロー ===== */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transform:scale(1.08);
+  animation:breathe 18s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.18) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#14061f00 40%,#14061f 98%),linear-gradient(0deg,#14061f00 70%,#14061faa)}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero-copy{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 54px);text-align:center;padding:0 16px;pointer-events:none}
+.presents{font:700 11px/1 "Zen Kaku Gothic New";letter-spacing:.5em;color:var(--mint);text-shadow:0 0 12px #5cffd6aa}
+.title{font-family:var(--display);font-size:clamp(38px,13vw,104px);white-space:nowrap;line-height:1.02;margin:.15em 0 .1em;letter-spacing:.02em;
+  color:#fff;text-shadow:0 2px 0 #ff3ea5,0 4px 0 #b13cff,0 6px 0 #5b1aa8,0 8px 0 #2b0b52,0 14px 30px #000a;transform:perspective(500px) rotateX(12deg)}
+.subtitle{font-family:var(--serif);font-weight:900;font-size:clamp(17px,4.8vw,26px);text-shadow:0 2px 12px #000c}
+.subtitle small{font-size:.72em;color:var(--gold)}
+.subtitle s{opacity:.55;text-decoration-thickness:3px;text-decoration-color:var(--magenta)}
+.chip-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#0008;border:1px solid var(--line);
+  font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:#888}
+.chip.live .dot{background:#3dff8a;box-shadow:0 0 10px #3dff8a;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero-foot{position:absolute;left:0;right:0;bottom:22px;text-align:center;pointer-events:none}
+.tap-hint{font-size:13px;color:var(--muted);text-shadow:0 1px 6px #000}
+.scroll-cue{display:block;margin:6px auto 0;font-size:26px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.me-chip{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:3;display:flex;align-items:center;gap:6px;
+  padding:4px 10px 4px 4px;border-radius:999px;background:#0009;border:1px solid var(--line);font-size:13px;font-weight:700}
+.me-chip img{width:30px;height:30px;object-fit:cover;object-position:50% 0;border-radius:50%;background:#fff1}
+
+/* ===== ニュース速報 ===== */
+.ticker{position:sticky;top:0;z-index:20;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#ff3ea5,#b13cff);
+  color:#fff;font-weight:900;font-size:14px;height:38px;box-shadow:0 4px 20px #0008}
+.ticker .lbl{flex:none;padding:0 12px;height:100%;display:grid;place-items:center;background:#fff;color:#c21a7a;font-family:var(--display);letter-spacing:.1em;z-index:1}
+.ticker .run{display:flex;white-space:nowrap;animation:tick 60s linear infinite}
+.ticker .run span{padding:0 2em}
+.ticker .run span.new{color:#fff59a}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== セクション共通 ===== */
+main{max-width:720px;margin:0 auto;padding:0 14px}
+section{margin:44px 0;scroll-margin-top:50px}
+.sec-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.sec-no{font-family:var(--display);font-size:54px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--magenta);opacity:.9}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.2;margin:0}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.card{position:relative;border-radius:var(--r);background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid var(--line);
+  padding:18px;box-shadow:0 20px 40px #0006;backdrop-filter:blur(8px)}
+.tilt{transform-style:preserve-3d;transition:transform .25s}
+.banner{border-radius:var(--r);overflow:hidden;margin-bottom:14px;position:relative;aspect-ratio:3/1.4;background:#2a0f4a}
+.banner img{width:100%;height:100%;object-fit:cover;transition:transform 6s}
+.banner:hover img{transform:scale(1.06)}
+.banner .cap{position:absolute;left:12px;bottom:10px;right:12px;font-family:var(--serif);font-weight:900;font-size:15px;text-shadow:0 2px 8px #000}
+.empty{color:var(--muted);text-align:center;padding:18px 8px;font-size:15px}
+
+/* ===== 案内 ===== */
+.kettei-card{overflow:hidden}
+.kettei-card.decided{border:2px solid var(--gold);box-shadow:0 0 0 4px #ffd36b22,0 20px 50px #ffb23f33}
+.stamp{position:absolute;right:-6px;top:10px;transform:rotate(12deg);font-family:var(--display);font-size:20px;color:#ff4d6d;border:3px solid #ff4d6d;
+  padding:4px 10px;border-radius:10px;opacity:.9;background:#14061fcc}
+.k-date{font-family:var(--display);font-size:clamp(30px,9vw,46px);line-height:1.1;color:var(--gold)}
+.k-date small{font-size:.5em;color:var(--text)}
+.k-kind{display:inline-block;font-family:var(--serif);font-weight:900;font-size:18px;padding:2px 12px;border-radius:8px;background:var(--magenta);margin-bottom:6px}
+.k-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:16px}
+.k-grid dt{color:var(--muted);font-size:14px;padding-top:2px}
+.k-grid dd{margin:0;font-weight:700;word-break:break-word}
+.k-actions{display:flex;flex-wrap:wrap;gap:10px}
+.countdown{display:flex;gap:8px;margin:12px 0}
+.countdown div{flex:1;text-align:center;padding:8px 4px;border-radius:14px;background:#0005;border:1px solid var(--line)}
+.countdown b{display:block;font-family:var(--display);font-size:28px;line-height:1.1}
+.countdown span{font-size:12px;color:var(--muted)}
+.meter{margin:12px 0}
+.meter-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--gold),var(--magenta));transition:width .6s}
+.koan{font-family:var(--serif);font-weight:900;font-size:20px;line-height:1.5;margin:4px 0 8px}
+
+/* ===== カレンダー ===== */
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.pal{min-height:52px;border-radius:14px;border:2px solid var(--line);background:#ffffff08;font-weight:900;line-height:1.2;font-size:14px}
+.pal b{display:block;font-size:22px}
+.pal[aria-pressed="true"]{border-color:var(--mint);background:#5cffd622;box-shadow:0 0 16px #5cffd655}
+.pal.o b{color:#3dff8a}.pal.t b{color:var(--gold)}.pal.x b{color:#ff6b8a}.pal.e b{color:var(--muted)}
+.howto{font-size:14px;color:var(--muted);margin:0 0 10px}
+.month-tabs{display:flex;gap:6px;margin-bottom:10px}
+.month-tabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:900}
+.month-tabs button[aria-selected="true"]{background:var(--violet);border-color:var(--magenta)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:12px;color:var(--muted);font-weight:700}
+.cal .wd.sun{color:#ff8aa8}.cal .wd.sat{color:#8ab8ff}
+.day{position:relative;aspect-ratio:1/1.12;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;padding:3px 2px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .12s,background .2s}
+.day:active{transform:scale(.92)}
+.day .dn{font-weight:900;font-size:15px;line-height:1}
+.day.sun .dn,.day.hol .dn{color:#ff8aa8}.day.sat .dn{color:#8ab8ff}
+.day .hn{font-size:8px;line-height:1;color:#ff8aa8;white-space:nowrap}
+.day .mk{display:flex;gap:1px;font-size:11px;line-height:1;font-weight:900}
+.day .mk i{font-style:normal;width:13px;text-align:center}
+.day.past{opacity:.32;pointer-events:none}
+.day.blank{visibility:hidden}
+.day.mine-o{box-shadow:inset 0 0 0 2px #3dff8a}.day.mine-t{box-shadow:inset 0 0 0 2px var(--gold)}.day.mine-x{box-shadow:inset 0 0 0 2px #ff6b8a}
+.day.s1{background:#5cffd614}.day.s2{background:#5cffd626}.day.s3{background:#5cffd63a}
+.day.miracle{background:radial-gradient(circle at 50% 30%,#ffe9a8,#ffb23f 70%);color:#3a1d00;border-color:#fff;animation:glow 1.8s ease-in-out infinite}
+.day.miracle .dn{color:#3a1d00}
+@keyframes glow{50%{box-shadow:0 0 18px #ffd36b,0 0 4px #fff}}
+.day.today::after{content:"今日";position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:9px;background:var(--magenta);padding:0 5px;border-radius:6px;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:13px;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.rank{margin-top:16px}
+.rank h3{font-family:var(--serif);font-size:18px;margin:0 0 8px}
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#0004;border:1px solid var(--line);margin-bottom:8px}
+.rank-item .no{font-family:var(--display);font-size:22px;width:30px;text-align:center;color:var(--gold)}
+.rank-item .d{flex:1;font-weight:900}
+.rank-item .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.rank-item.crown{border-color:var(--gold);background:#ffd36b18}
+
+/* ===== お店・ひとこと ===== */
+.composer{display:flex;flex-direction:column;gap:8px}
+.composer textarea{width:100%;min-height:78px;resize:vertical;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0006;font-size:16px}
+.composer textarea:focus{outline:none;border-color:var(--mint)}
+.composer .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.composer .count{font-size:13px;color:var(--muted)}
+.examples{display:flex;flex-wrap:wrap;gap:6px}
+.examples button{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);min-height:34px}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.post{display:flex;gap:10px;padding:12px;border-radius:16px;background:#0004;border:1px solid var(--line);animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.9) translateY(10px);opacity:0}}
+.post .av{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 0;background:radial-gradient(circle,#ffffff22,#ffffff05);border:2px solid var(--c)}
+.post .body{flex:1;min-width:0}
+.post .meta{font-size:13px;color:var(--muted)}
+.post .meta b{color:var(--c);font-size:14px}
+.post .txt{white-space:pre-wrap;word-break:break-word;margin:2px 0 6px;font-size:16px}
+.post .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.likes{display:inline-flex;gap:2px;align-items:center}
+.likes img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#ffffff14;filter:grayscale(1) opacity(.25);transition:filter .2s}
+.likes img.on{filter:none}
+.mini{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#ffffff0c;font-size:13px;font-weight:700}
+.mini.on{background:#ff3ea533;border-color:var(--magenta)}
+.mini.del{border-color:transparent;color:var(--muted);background:transparent}
+.post.top{border-color:var(--gold)}
+.post.top::before{content:"人気";position:absolute;margin:-18px 0 0 -6px;font-size:11px;background:var(--gold);color:#3a1d00;padding:0 6px;border-radius:6px;font-weight:900}
+.post{position:relative}
+
+/* ===== 乾杯 ===== */
+.kanpai-wrap{text-align:center}
+.kanpai-btn{position:relative;width:min(260px,70vw);aspect-ratio:1;border-radius:50%;border:0;padding:0;overflow:hidden;
+  box-shadow:0 0 0 6px #ffd36b,0 0 0 12px #ff3ea5,0 20px 60px #ff3ea566;transition:transform .1s;background:#120a2a}
+.kanpai-btn img{width:100%;height:100%;object-fit:cover}
+.kanpai-btn:active{transform:scale(.94)}
+.kanpai-btn.go{animation:kp 0.9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kp{0%{transform:perspective(600px) rotateY(0) scale(1)}50%{transform:perspective(600px) rotateY(200deg) scale(1.15)}100%{transform:perspective(600px) rotateY(360deg) scale(1)}}
+.kanpai-btn .label{position:absolute;left:0;right:0;bottom:14%;font-family:var(--display);font-size:34px;color:#fff;text-shadow:0 3px 0 #ff3ea5,0 6px 16px #000}
+.kanpai-num{font-family:var(--display);font-size:46px;line-height:1.1;margin-top:18px;color:var(--gold)}
+.kanpai-sub{color:var(--muted);font-size:14px}
+.confetti{position:fixed;z-index:60;pointer-events:none;width:10px;height:14px;border-radius:2px;will-change:transform}
+
+/* ===== 運勢 ===== */
+.fortune{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.fortune .rk{font-family:var(--serif);font-weight:900;writing-mode:vertical-rl;font-size:40px;letter-spacing:.1em;color:var(--gold);
+  padding:12px 8px;border:3px double var(--gold);border-radius:10px;text-shadow:0 0 18px #ffb23f88}
+.fortune dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.fortune dt{color:var(--muted)}
+.fortune dd{margin:0;font-weight:700}
+
+/* ===== フッター・ナビ ===== */
+footer{max-width:720px;margin:50px auto 20px;padding:0 16px;text-align:center;color:var(--muted);font-size:13px}
+footer .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.tabbar{position:fixed;left:8px;right:8px;bottom:calc(8px + var(--safe-b));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+  max-width:560px;margin:0 auto;border-radius:22px;background:#1a0a2ce6;border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 10px 30px #000a;padding:4px}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border-radius:18px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:700}
+.tabbar a span{font-size:22px;line-height:1.1}
+.tabbar a.on{color:#fff;background:#ff3ea533}
+.toast{position:fixed;left:50%;top:50px;z-index:70;transform:translate(-50%,-30px);opacity:0;pointer-events:none;max-width:min(92vw,460px);
+  padding:10px 18px;border-radius:16px;background:#fff;color:var(--ink);font-weight:900;box-shadow:0 10px 30px #000a;transition:.3s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 案内フォーム ===== */
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--ink2);color:var(--text);box-shadow:0 30px 80px #000}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.dlg{padding:20px}
+.dlg h3{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+.dlg p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0006;font-size:16px}
+.field textarea{min-height:70px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--mint)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
+.dlg-actions .left{margin-right:auto}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;scroll-behavior:auto}}
+@media (min-width:700px){.cal{gap:6px}.day .mk{font-size:13px}.day .mk i{width:16px}}
+</style>
+</head>
+<body>
+
+<!-- 合言葉 -->
+<div class="overlay" id="gate" hidden>
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-ball" aria-hidden="true">🪩</div>
+    <h1>おしゃれ関係</h1>
+    <p>ここは3人だけの特設ページ。<br>合言葉をどうぞ。</p>
+    <div class="gate-row">
+      <label class="sr" for="passIn">合言葉</label>
+      <input id="passIn" type="text" inputmode="text" placeholder="合言葉" autocapitalize="off" spellcheck="false">
+      <button class="btn" type="submit">入場</button>
+    </div>
+    <div class="err" id="gateErr" role="alert"></div>
+  </form>
+</div>
+
+<!-- 名乗り -->
+<div class="overlay" id="who" hidden>
+  <div class="gate-card who">
+    <h2>あなたは誰ですか？</h2>
+    <p>正直に名乗ってください。モアイが見ています。</p>
+    <div class="who-list" id="whoList"></div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero-bg" src="img/hero.jpg" alt="" fetchpriority="high">
+  <canvas id="stage" aria-label="3Dのミラーボールとモアイ。さわると反応します"></canvas>
+  <button class="me-chip" id="meChip" type="button" hidden></button>
+  <div class="hero-copy">
+    <div class="presents">OSHARE KANKEI PRESENTS</div>
+    <h1 class="title">おしゃれ関係</h1>
+    <div class="subtitle" id="subtitle">忘年会<small>（場合によっては新年会）</small><br>特設ページ</div>
+    <div class="chip-row">
+      <span class="chip" id="liveChip"><i class="dot"></i><span>接続中…</span></span>
+      <span class="chip" id="statusChip">日程：調整中</span>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="tap-hint">↑ ミラーボールやモアイをタップ</div>
+    <span class="scroll-cue" aria-hidden="true">⌄</span>
+  </div>
+</header>
+
+<div class="ticker" aria-label="ニュース速報"><div class="lbl">速報</div><div class="run" id="tickerRun"></div></div>
+
+<main>
+  <section id="annai">
+    <div class="sec-head"><div class="sec-no">01</div><div><h2>ご案内</h2><p>決まったらここが正式な案内状になります</p></div></div>
+    <div class="card kettei-card tilt" id="ketteiCard"></div>
+  </section>
+
+  <section id="nittei">
+    <div class="sec-head"><div class="sec-no">02</div><div><h2>日程あわせ</h2><p>行ける日をタップ。3人の○がそろうと金色に光ります</p></div></div>
+    <div class="card">
+      <div class="palette" role="group" aria-label="つける印">
+        <button class="pal o" data-m="o" aria-pressed="true"><b>○</b>いける</button>
+        <button class="pal t" data-m="t" aria-pressed="false"><b>△</b>たぶん</button>
+        <button class="pal x" data-m="x" aria-pressed="false"><b>×</b>むり</button>
+        <button class="pal e" data-m="" aria-pressed="false"><b>消</b>けす</button>
+      </div>
+      <p class="howto">印をえらんでから、日付をタップ（同じ印をもう一度タップで消えます）。自分の印は枠の色で表示。</p>
+      <div class="month-tabs" role="tablist" id="monthTabs"></div>
+      <div class="cal" id="cal"></div>
+      <div class="legend" id="legend"></div>
+      <div class="rank" id="rank"></div>
+    </div>
+  </section>
+
+  <section id="omise">
+    <div class="sec-head"><div class="sec-no">03</div><div><h2>お店の希望</h2><p>店名でも、食べたいジャンルでも、夢でも</p></div></div>
+    <div class="banner"><img src="img/shop.jpg" alt="" loading="lazy"><div class="cap">雲の上のテーブルは、まだ予約できません。</div></div>
+    <div class="card">
+      <div class="composer">
+        <label class="sr" for="shopIn">お店の希望</label>
+        <textarea id="shopIn" maxlength="300" placeholder="例：駅前の焼き鳥屋／とにかく鍋／カニが食べたい／お店のURLもOK"></textarea>
+        <div class="examples" id="shopEx"></div>
+        <div class="row"><span class="count" id="shopCount">0 / 300</span><button class="btn small" id="shopPost">希望を出す</button></div>
+      </div>
+      <div class="list" id="shopList"></div>
+    </div>
+  </section>
+
+  <section id="hitokoto">
+    <div class="sec-head"><div class="sec-no">04</div><div><h2>ひとこと掲示板</h2><p>連絡・つぶやき・意味のない報告</p></div></div>
+    <div class="card">
+      <div class="composer">
+        <label class="sr" for="msgIn">ひとこと</label>
+        <textarea id="msgIn" maxlength="200" placeholder="例：28日は18時以降ならいけます"></textarea>
+        <div class="row"><span class="count" id="msgCount">0 / 200</span><button class="btn small" id="msgPost">送る</button></div>
+      </div>
+      <div class="list" id="msgList"></div>
+    </div>
+  </section>
+
+  <section id="kanpai">
+    <div class="sec-head"><div class="sec-no">05</div><div><h2>前のめり乾杯</h2><p>本番の前に、乾杯だけ先にしておく</p></div></div>
+    <div class="card kanpai-wrap">
+      <button class="kanpai-btn" id="kanpaiBtn" type="button" aria-label="乾杯する"><img src="img/kanpai.jpg" alt=""><span class="label">乾杯！</span></button>
+      <div class="kanpai-num" id="kanpaiNum">0</div>
+      <div class="kanpai-sub">3人の累計乾杯回数（リアルタイム）　<span id="kanpaiMine"></span></div>
+    </div>
+  </section>
+
+  <section id="unsei">
+    <div class="sec-head"><div class="sec-no">06</div><div><h2>本日の忘年会運</h2><p>毎日かわる。根拠はない</p></div></div>
+    <div class="card fortune" id="fortune"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="btns">
+    <button class="btn sub small" id="shareBtn">合言葉つきリンクをコピー</button>
+    <button class="btn sub small" id="switchBtn">名前を切りかえる</button>
+  </div>
+  <div>画像はAIで生成したものです。登場するモアイ・紳士は実在しません。</div>
+  <div>© おしゃれ関係 実行委員会（3名）</div>
+</footer>
+
+<nav class="tabbar" aria-label="ページ内の移動">
+  <a href="#annai"><span>📜</span>案内</a>
+  <a href="#nittei"><span>📅</span>日程</a>
+  <a href="#omise"><span>🍣</span>お店</a>
+  <a href="#hitokoto"><span>💬</span>ひとこと</a>
+  <a href="#kanpai"><span>🍻</span>乾杯</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="infoDlg">
+  <form class="dlg" method="dialog" id="infoForm">
+    <h3>📜 案内状を書く</h3>
+    <p>3人とも書きかえられます。保存すると全員の画面がすぐ変わります。</p>
+    <label class="field"><span>状態</span>
+      <select id="fState"><option value="kari">仮（調整中）</option><option value="kettei">決定！</option></select></label>
+    <div class="two">
+      <label class="field"><span>日付</span><input type="date" id="fDate" min="2026-12-01" max="2027-03-31"></label>
+      <label class="field"><span>開始時刻</span><input type="time" id="fTime" step="900"></label>
+    </div>
+    <label class="field"><span>お店の名前</span><input type="text" id="fShop" maxlength="80" placeholder="例：炉ばた ○○"></label>
+    <label class="field"><span>お店のURL（あれば）</span><input type="url" id="fUrl" maxlength="300" placeholder="https://..."></label>
+    <label class="field"><span>場所・住所（地図ボタンに使います）</span><input type="text" id="fAddr" maxlength="120" placeholder="例：室蘭市中島町…"></label>
+    <div class="two">
+      <label class="field"><span>会費の目安</span><input type="text" id="fFee" maxlength="40" placeholder="例：5,000円くらい"></label>
+      <label class="field"><span>集合</span><input type="text" id="fMeet" maxlength="60" placeholder="例：店の前に集合"></label>
+    </div>
+    <label class="field"><span>メモ・ドレスコードなど</span><textarea id="fMemo" maxlength="300" placeholder="例：ドレスコードは「ちょっとだけおしゃれ」"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn sub small left" id="fClear">白紙にもどす</button>
+      <button type="button" class="btn sub small" id="fCancel">やめる</button>
+      <button type="submit" class="btn small" id="fSave">保存する</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ======================================================================
+   おしゃれ関係 忘年会ページ
+   同期：Cloudflare Workers（server/ フォルダ）。4秒ごとに rev を見て、変わったら取り直す。
+   ====================================================================== */
+const API = 'https://oshare-bounenkai-api.choppermoon1623.workers.dev';
+const PEOPLE = [
+  { id:'yano',     name:'矢野', title:'矢の紳士',     img:'img/avatar-yano.png',     color:'var(--yano)',     hex:'#ffcf4a' },
+  { id:'murakami', name:'村上', title:'村をいただく者', img:'img/avatar-murakami.png', color:'var(--murakami)', hex:'#4dffc3' },
+  { id:'miura',    name:'三浦', title:'入り江の男',    img:'img/avatar-miura.png',    color:'var(--miura)',    hex:'#ff7eb6' },
+];
+const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+const MONTHS = [[2026, 11], [2027, 0]];           // 12月・1月
+const HOLIDAYS = { '2027-01-01':'元日', '2027-01-11':'成人の日', '2026-12-31':'大みそか' };
+const MARK = { o:'○', t:'△', x:'×' };
+const WD = ['日','月','火','水','木','金','土'];
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.length > 40 ? u.slice(0, 38) + '…' : u}</a>`);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const jpDate = s => { const d = parseYmd(s); return `${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`; };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const ago = t => { const s = (Date.now() - t) / 1000; if (s < 60) return 'たった今'; if (s < 3600) return Math.floor(s / 60) + '分前'; if (s < 86400) return Math.floor(s / 3600) + '時間前'; return Math.floor(s / 86400) + '日前'; };
+
+let PASS = localStorage.getItem('osb-pass') || '';
+let ME = localStorage.getItem('osb-me') || '';
+let state = { rev: 0, docs: {}, counters: {} };
+let loaded = false;
+
+/* ---------- 通信 ---------- */
+async function api(method, path, body) {
+  const r = await fetch(API + path, {
+    method,
+    headers: { 'X-Pass': encodeURIComponent(PASS), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  if (r.status === 401) { showGate('合言葉が変わったようです'); throw new Error('401'); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
+  return r.json();
+}
+const doc = k => state.docs[k]?.v;
+const docsBy = prefix => Object.entries(state.docs).filter(([k]) => k.startsWith(prefix)).map(([k, d]) => ({ key: k, ...d.v, _t: d.t }));
+
+async function put(key, v) {
+  state.docs[key] = { v, t: Date.now() }; state.rev = -1; renderAll();
+  try { await api('PUT', '/api/doc/' + encodeURIComponent(key), v); } catch (e) { toast('保存できませんでした：' + e.message); }
+  pullSoon();
+}
+async function del(key) {
+  delete state.docs[key]; state.rev = -1; renderAll();
+  try { await api('DELETE', '/api/doc/' + encodeURIComponent(key)); } catch (e) { toast('消せませんでした：' + e.message); }
+  pullSoon();
+}
+
+let timer = null, pulling = false;
+function setLive(ok) {
+  const c = $('#liveChip'); c.classList.toggle('live', ok);
+  c.lastElementChild.textContent = ok ? 'LIVE 3人で同期中' : '接続待ち…';
+}
+async function pull() {
+  if (pulling || !PASS) return; pulling = true;
+  try {
+    const j = await api('GET', '/api/state?rev=' + state.rev);
+    setLive(true);
+    if (!j.same) { const prev = state; state = { rev: j.rev, docs: j.docs, counters: j.counters }; if (loaded) diffFeed(prev, state); loaded = true; renderAll(); }
+  } catch (e) { setLive(false); }
+  pulling = false;
+}
+function loop() { clearTimeout(timer); timer = setTimeout(async () => { await pull(); loop(); }, document.hidden ? 20000 : 4000); }
+function pullSoon() { clearTimeout(timer); timer = setTimeout(async () => { await pull(); loop(); }, 700); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pullSoon(); });
+
+/* ---------- 入口 ---------- */
+function showGate(msg) { $('#gate').hidden = false; $('#gateErr').textContent = msg || ''; setTimeout(() => $('#passIn').focus(), 50); }
+$('#gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#passIn').value.trim(); if (!v) return;
+  PASS = v;
+  try { await api('GET', '/api/ping'); localStorage.setItem('osb-pass', v); $('#gate').hidden = true; start(); }
+  catch (err) { if (err.message !== '401') $('#gateErr').textContent = 'サーバーにつながりません。電波を確かめてください'; else $('#gateErr').textContent = 'ちがうようです…'; $('#gateForm').classList.remove('shake'); void $('#gateForm').offsetWidth; $('#gateForm').classList.add('shake'); }
+});
+function showWho() {
+  $('#whoList').innerHTML = PEOPLE.map(p => `<button class="who-btn" style="--c:${p.color}" data-id="${p.id}"><img src="${p.img}" alt=""><span><b>${p.name}</b><small>${p.title}</small></span></button>`).join('');
+  $('#who').hidden = false;
+}
+$('#whoList').addEventListener('click', e => {
+  const b = e.target.closest('.who-btn'); if (!b) return;
+  ME = b.dataset.id; localStorage.setItem('osb-me', ME); $('#who').hidden = true;
+  toast(`ようこそ、${P[ME].name}さん。今夜もおしゃれですね`); renderAll();
+});
+$('#switchBtn').onclick = showWho;
+$('#meChip').onclick = showWho;
+$('#shareBtn').onclick = async () => {
+  const url = location.origin + location.pathname + '#k=' + encodeURIComponent(PASS);
+  try { await navigator.clipboard.writeText(url); toast('コピーしました。LINEに貼ってください'); }
+  catch { prompt('このリンクをコピーしてください', url); }
+};
+
+/* ---------- 速報 ---------- */
+const NEWS = [
+  '速報：モアイ、今年もおしゃれを諦めず', 'ミラーボール、月の代役をつとめて3年目', '専門家「忘年会と新年会の境界はあいまい」',
+  '寿司、空を漂う理由を語らず', '矢野、矢である自覚をあらたに', '村上、頭上の村の人口がやや増加', '三浦、金魚鉢の水をかえる',
+  '本日の議題：なし（乾杯のみ）', 'ジョッキ、雲と見まちがえられる事案が多発', '「おしゃれ関係」の定義、いまだ定まらず',
+];
+const liveNews = [];
+function renderTicker() {
+  const items = [...liveNews.map(t => `<span class="new">● ${esc(t)}</span>`), ...NEWS.map(t => `<span>${esc(t)}</span>`)].join('');
+  $('#tickerRun').innerHTML = items + items;
+}
+function pushNews(t) { liveNews.unshift(t); liveNews.splice(6); renderTicker(); toast(t); }
+
+/* 他の人の変化を拾ってお知らせする */
+let kanpaiSeen = 0, myKanpaiPending = 0, myKanpaiAcked = 0;
+function diffFeed(prev, cur) {
+  for (const [k, d] of Object.entries(cur.docs)) {
+    const v = d.v, by = v && v.by, old = prev.docs[k]?.v;
+    if (!by || by === ME || !P[by]) continue;
+    if (JSON.stringify(old) === JSON.stringify(v)) continue;
+    const n = P[by].name;
+    if (k.startsWith('avail:')) pushNews(`${n}さんが日程を更新しました`);
+    else if (k.startsWith('shop:') && !old) pushNews(`${n}さんのお店の希望：「${String(v.text).slice(0, 20)}」`);
+    else if (k.startsWith('msg:') && !old) pushNews(`${n}「${String(v.text).slice(0, 24)}」`);
+    else if (k === 'info') pushNews(`${n}さんが案内状を書きかえました`);
+    else if (k.startsWith('like:') && !old) { const s = cur.docs['shop:' + k.split(':')[1]]?.v; if (s) pushNews(`${n}さん「${String(s.text).slice(0, 14)}」にそれな！`); }
+  }
+  const kc = cur.counters.kanpai || 0;
+  if (myKanpaiPending === 0) {
+    const others = kc - kanpaiSeen - myKanpaiAcked;
+    if (kanpaiSeen && others > 0) { toast(`どこかで誰かが乾杯しました 🍻×${others}`); burst(innerWidth / 2, innerHeight * .3, 30); }
+    kanpaiSeen = kc; myKanpaiAcked = 0;
+  }
+}
+
+/* ---------- 01 案内 ---------- */
+function kindOf(date) { return date && date >= '2027-01-01' ? '新年会' : '忘年会'; }
+function renderInfo() {
+  const info = doc('info');
+  const card = $('#ketteiCard');
+  const decided = info && info.state === 'kettei' && info.date;
+  card.classList.toggle('decided', !!decided);
+  // ヒーローの見出し
+  if (info && info.date) {
+    const k = kindOf(info.date);
+    $('#subtitle').innerHTML = k === '新年会' ? '<s>忘年会</s> 新年会<small>（やっぱりこっち）</small><br>特設ページ' : '忘年会<small>（新年会にはならなかった）</small><br>特設ページ';
+    $('#statusChip').textContent = (decided ? '決定：' : '仮：') + jpDate(info.date) + (info.time ? ' ' + info.time : '');
+  } else {
+    $('#subtitle').innerHTML = '忘年会<small>（場合によっては新年会）</small><br>特設ページ';
+    $('#statusChip').textContent = '日程：調整中';
+  }
+  if (!info || (!info.date && !info.shop)) {
+    const ans = PEOPLE.filter(p => Object.keys(doc('avail:' + p.id) || {}).length).length;
+    const shops = docsBy('shop:').length;
+    card.innerHTML = `
+      <div class="koan">何も決まっていない。<br>それが今いちばん、おしゃれ。</div>
+      <p class="kanpai-sub">日程とお店が決まったら、ここが正式な案内状に変わります。</p>
+      <div class="meter"><div class="meter-row"><span>日程の回答</span><b>${ans} / 3人</b></div><div class="bar"><i style="width:${ans / 3 * 100}%"></i></div></div>
+      <div class="meter"><div class="meter-row"><span>お店の希望</span><b>${shops}件</b></div><div class="bar"><i style="width:${Math.min(100, shops * 20)}%"></i></div></div>
+      <div class="k-actions"><button class="btn gold" data-act="edit">📜 案内状を書く（幹事モード）</button></div>`;
+    return;
+  }
+  const by = P[info.by];
+  const mapQ = info.addr || info.shop;
+  card.innerHTML = `
+    ${decided ? '<div class="banner" style="margin:-18px -18px 14px;border-radius:0"><img src="img/kettei.jpg" alt=""></div><div class="stamp">決定</div>' : '<div class="stamp" style="color:var(--gold);border-color:var(--gold)">仮</div>'}
+    <div class="k-kind">${kindOf(info.date)}</div>
+    <div class="k-date">${info.date ? esc(jpDate(info.date)) : '日にち未定'}<small>${info.time ? ' ' + esc(info.time) + '〜' : ''}</small></div>
+    ${info.date ? '<div class="countdown" id="countdown"></div>' : ''}
+    <dl class="k-grid">
+      <dt>お店</dt><dd>${esc(info.shop || '未定')}</dd>
+      ${info.addr ? `<dt>場所</dt><dd>${esc(info.addr)}</dd>` : ''}
+      ${info.fee ? `<dt>会費</dt><dd>${esc(info.fee)}</dd>` : ''}
+      ${info.meet ? `<dt>集合</dt><dd>${esc(info.meet)}</dd>` : ''}
+      ${info.memo ? `<dt>メモ</dt><dd style="white-space:pre-wrap">${linkify(info.memo)}</dd>` : ''}
+      <dt>出席</dt><dd>${PEOPLE.map(p => esc(p.name)).join('・')}（全員・強制）</dd>
+    </dl>
+    <div class="k-actions">
+      ${/^https?:\/\//.test(info.url || '') ? `<a class="btn small" href="${esc(info.url)}" target="_blank" rel="noopener">🔗 お店のページ</a>` : ''}
+      ${mapQ ? `<a class="btn sub small" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}" target="_blank" rel="noopener">🗺 地図</a>` : ''}
+      ${info.date ? `<button class="btn sub small" data-act="ics">📅 カレンダーに入れる</button>` : ''}
+      <button class="btn sub small" data-act="edit">✏️ 書きかえる</button>
+    </div>
+    <p class="kanpai-sub" style="margin:12px 0 0">最終更新：${by ? esc(by.name) : '？'}（${ago(state.docs.info.t)}）</p>`;
+  tickCountdown();
+}
+function tickCountdown() {
+  const info = doc('info'), el = $('#countdown');
+  if (!el || !info?.date) return;
+  const [h, m] = (info.time || '18:00').split(':').map(Number);
+  const t = parseYmd(info.date); t.setHours(h, m);
+  let s = Math.max(0, (t - Date.now()) / 1000);
+  if (s === 0) { el.innerHTML = '<div style="flex:1"><b>🍻 開宴中</b><span>たのしんで</span></div>'; return; }
+  const d = Math.floor(s / 86400); s -= d * 86400; const hh = Math.floor(s / 3600); s -= hh * 3600; const mm = Math.floor(s / 60); const ss = Math.floor(s - mm * 60);
+  el.innerHTML = [[d, '日'], [hh, '時間'], [mm, '分'], [ss, '秒']].map(([n, u]) => `<div><b>${n}</b><span>${u}</span></div>`).join('');
+}
+setInterval(tickCountdown, 1000);
+$('#ketteiCard').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.dataset.act === 'edit') openInfo();
+  if (a.dataset.act === 'ics') downloadIcs();
+});
+function openInfo(pre = {}) {
+  const info = { ...(doc('info') || {}), ...pre };
+  $('#fState').value = info.state || 'kari'; $('#fDate').value = info.date || ''; $('#fTime').value = info.time || '18:30';
+  $('#fShop').value = info.shop || ''; $('#fUrl').value = info.url || ''; $('#fAddr').value = info.addr || '';
+  $('#fFee').value = info.fee || ''; $('#fMeet').value = info.meet || ''; $('#fMemo').value = info.memo || '';
+  $('#infoDlg').showModal();
+}
+$('#fCancel').onclick = () => $('#infoDlg').close();
+$('#fClear').onclick = () => { if (confirm('案内状を白紙にもどしますか？')) { del('info'); $('#infoDlg').close(); } };
+$('#infoForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = { state: $('#fState').value, date: $('#fDate').value, time: $('#fTime').value, shop: $('#fShop').value.trim(), url: $('#fUrl').value.trim(),
+    addr: $('#fAddr').value.trim(), fee: $('#fFee').value.trim(), meet: $('#fMeet').value.trim(), memo: $('#fMemo').value.trim(), by: ME };
+  put('info', v); $('#infoDlg').close();
+  if (v.state === 'kettei') { burst(innerWidth / 2, innerHeight / 3, 120); toast('決定！ 全員の画面に通知されます'); bell(); }
+  location.hash = 'annai';
+});
+function downloadIcs() {
+  const info = doc('info'); if (!info?.date) return;
+  const [h, m] = (info.time || '18:00').split(':').map(Number);
+  const st = parseYmd(info.date); st.setHours(h, m); const en = new Date(st.getTime() + 3 * 3600e3);
+  const f = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const e = s => String(s || '').replace(/[\\,;]/g, c => '\\' + c).replace(/\n/g, '\\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//oshare//JA', 'BEGIN:VEVENT', 'UID:' + newId() + '@oshare', 'DTSTAMP:' + f(new Date()),
+    'DTSTART:' + f(st), 'DTEND:' + f(en), 'SUMMARY:' + e('おしゃれ関係 ' + kindOf(info.date)), 'LOCATION:' + e([info.shop, info.addr].filter(Boolean).join(' ')),
+    'DESCRIPTION:' + e([info.fee && '会費 ' + info.fee, info.meet && '集合 ' + info.meet, info.memo, location.href.split('#')[0]].filter(Boolean).join('\n')), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'oshare-party.ics'; a.click();
+}
+
+/* ---------- 02 日程 ---------- */
+let paint = 'o', monthIdx = 0;
+const todayStr = ymd(new Date());
+if (todayStr >= '2027-01-01') monthIdx = 1;
+document.querySelectorAll('.pal').forEach(b => b.onclick = () => {
+  paint = b.dataset.m; document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+$('#monthTabs').innerHTML = MONTHS.map(([y, m], i) => `<button role="tab" data-i="${i}">${y}年${m + 1}月</button>`).join('');
+$('#monthTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; monthIdx = +b.dataset.i; renderCal(); };
+$('#legend').innerHTML = PEOPLE.map(p => `<span><i style="background:${p.hex}"></i>${p.name}</span>`).join('') + '<span>●いける ▲たぶん ×むり</span>';
+
+let availSaveT = null, myAvailDraft = null;
+function myAvail() { return myAvailDraft || { ...(doc('avail:' + ME)?.days || {}) }; }
+function availOf(id) { return id === ME && myAvailDraft ? myAvailDraft : (doc('avail:' + id)?.days || {}); }
+function scoreDay(ds) {
+  let sc = 0, x = false, o = 0; const names = { o: [], t: [], x: [] };
+  for (const p of PEOPLE) { const m = availOf(p.id)[ds]; if (m === 'o') { sc += 2; o++; } if (m === 't') sc += 1; if (m === 'x') x = true; if (m) names[m].push(p.name); }
+  return { sc, x, o, names };
+}
+function renderCal() {
+  document.querySelectorAll('#monthTabs button').forEach((b, i) => b.setAttribute('aria-selected', i === monthIdx));
+  const [y, m] = MONTHS[monthIdx];
+  const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+  let h = WD.map((w, i) => `<div class="wd ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
+  for (let i = 0; i < first.getDay(); i++) h += '<div class="day blank"></div>';
+  const mine = availOf(ME);
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(y, m, d), ds = ymd(dt), wd = dt.getDay();
+    const s = scoreDay(ds);
+    const cls = ['day', wd === 0 ? 'sun' : wd === 6 ? 'sat' : '', HOLIDAYS[ds] && ds !== '2026-12-31' ? 'hol' : '', ds < todayStr ? 'past' : '', ds === todayStr ? 'today' : '',
+      mine[ds] ? 'mine-' + mine[ds] : '', s.o === 3 ? 'miracle' : (!s.x && s.sc >= 5 ? 's3' : !s.x && s.sc >= 3 ? 's2' : !s.x && s.sc >= 1 ? 's1' : '')].filter(Boolean).join(' ');
+    const mk = PEOPLE.map(p => { const v = availOf(p.id)[ds]; const ch = v === 'o' ? '●' : v === 't' ? '▲' : v === 'x' ? '×' : '·';
+      return `<i style="color:${v ? p.hex : '#ffffff40'}">${ch}</i>`; }).join('');
+    const label = `${jpDate(ds)} ${PEOPLE.map(p => p.name + (MARK[availOf(p.id)[ds]] || '未回答')).join('、')}`;
+    h += `<button class="${cls}" data-d="${ds}" aria-label="${label}"><span class="dn">${d}</span>${HOLIDAYS[ds] ? `<span class="hn">${HOLIDAYS[ds]}</span>` : ''}<span class="mk">${mk}</span></button>`;
+  }
+  $('#cal').innerHTML = h;
+  renderRank();
+}
+$('#cal').addEventListener('click', e => {
+  const b = e.target.closest('.day[data-d]'); if (!b || !ME) return;
+  const ds = b.dataset.d; const a = myAvail();
+  if (!paint || a[ds] === paint) delete a[ds]; else a[ds] = paint;
+  myAvailDraft = a;
+  if (navigator.vibrate) navigator.vibrate(12);
+  const before = scoreDay(ds).o; renderCal();
+  if (scoreDay(ds).o === 3 && paint === 'o') { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 80); toast(`✨ ${jpDate(ds)}、3人そろいました！奇跡！`); bell(); }
+  clearTimeout(availSaveT);
+  availSaveT = setTimeout(() => { const d = myAvailDraft; myAvailDraft = null; put('avail:' + ME, { by: ME, days: d }); }, 900);
+});
+function renderRank() {
+  const all = [];
+  for (const [y, m] of MONTHS) { const n = new Date(y, m + 1, 0).getDate(); for (let d = 1; d <= n; d++) { const ds = ymd(new Date(y, m, d)); if (ds < todayStr) continue; const s = scoreDay(ds); if (!s.x && s.sc > 0) all.push({ ds, ...s }); } }
+  all.sort((a, b) => b.sc - a.sc || a.ds.localeCompare(b.ds));
+  const top = all.slice(0, 5);
+  $('#rank').innerHTML = '<h3>🏆 候補日ランキング</h3>' + (top.length ? top.map((r, i) => `
+    <div class="rank-item ${r.o === 3 ? 'crown' : ''}"><span class="no">${r.o === 3 ? '👑' : i + 1}</span>
+      <span class="d">${jpDate(r.ds)}<small>○ ${r.names.o.join('・') || '—'}　△ ${r.names.t.join('・') || '—'}</small></span>
+      <button class="mini" data-pick="${r.ds}">この日で案内</button></div>`).join('')
+    : '<div class="empty">まだ候補がありません。だれか最初の○を。</div>');
+}
+$('#rank').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) openInfo({ date: b.dataset.pick }); });
+
+/* ---------- 03 お店 ---------- */
+const SHOP_EX = ['焼き鳥', '鍋', 'カニ', '寿司', '焼肉', 'イタリアン', '中華', 'ジンギスカン', 'おでん', '宇宙食'];
+$('#shopEx').innerHTML = SHOP_EX.map(s => `<button type="button">${s}</button>`).join('');
+$('#shopEx').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = $('#shopIn'); t.value = (t.value ? t.value + '／' : '') + b.textContent; t.dispatchEvent(new Event('input')); };
+const counter = (inp, out, max) => inp.addEventListener('input', () => out.textContent = `${inp.value.length} / ${max}`);
+counter($('#shopIn'), $('#shopCount'), 300); counter($('#msgIn'), $('#msgCount'), 200);
+$('#shopPost').onclick = () => {
+  const t = $('#shopIn').value.trim(); if (!t || !ME) return;
+  put('shop:' + newId(), { by: ME, text: t, at: Date.now() }); $('#shopIn').value = ''; $('#shopCount').textContent = '0 / 300';
+  toast('希望を出しました。雲の上のシェフに伝えておきます');
+};
+function likesOf(id) { return PEOPLE.filter(p => state.docs[`like:${id}:${p.id}`]).map(p => p.id); }
+function renderShops() {
+  const shops = docsBy('shop:').map(s => ({ ...s, id: s.key.split(':')[1], likes: likesOf(s.key.split(':')[1]) }));
+  shops.sort((a, b) => b.likes.length - a.likes.length || b.at - a.at);
+  $('#shopList').innerHTML = shops.length ? shops.map((s, i) => {
+    const p = P[s.by] || PEOPLE[0], mineLike = s.likes.includes(ME);
+    return `<div class="post ${i === 0 && s.likes.length >= 2 ? 'top' : ''}" style="--c:${p.color}">
+      <img class="av" src="${p.img}" alt="">
+      <div class="body"><div class="meta"><b>${esc(p.name)}</b>　${ago(s.at)}</div>
+        <div class="txt">${linkify(s.text)}</div>
+        <div class="acts">
+          <span class="likes" aria-label="それな！${s.likes.length}人">${PEOPLE.map(q => `<img src="${q.img}" alt="" class="${s.likes.includes(q.id) ? 'on' : ''}">`).join('')}</span>
+          <button class="mini ${mineLike ? 'on' : ''}" data-like="${s.id}">${mineLike ? '💖 それな！' : '🤍 それな！'}</button>
+          <button class="mini" data-adopt="${s.id}">案内に書く</button>
+          ${s.by === ME ? `<button class="mini del" data-del="${s.key}" aria-label="消す">🗑</button>` : ''}
+        </div></div></div>`;
+  }).join('') : '<div class="empty">まだ希望がありません。最初のひとりは伝説になります。</div>';
+}
+$('#shopList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !ME) return;
+  if (b.dataset.like) { const k = `like:${b.dataset.like}:${ME}`; state.docs[k] ? del(k) : put(k, { by: ME }); }
+  if (b.dataset.adopt) { const s = doc('shop:' + b.dataset.adopt); if (s) openInfo({ shop: s.text.split('\n')[0].slice(0, 80), url: (s.text.match(/https?:\/\/\S+/) || [''])[0] }); }
+  if (b.dataset.del && confirm('この希望を消しますか？')) { del(b.dataset.del); likesOf(b.dataset.del.split(':')[1]).forEach(pid => pid === ME && del(`like:${b.dataset.del.split(':')[1]}:${pid}`)); }
+});
+
+/* ---------- 04 ひとこと ---------- */
+$('#msgPost').onclick = () => {
+  const t = $('#msgIn').value.trim(); if (!t || !ME) return;
+  put('msg:' + newId(), { by: ME, text: t, at: Date.now() }); $('#msgIn').value = ''; $('#msgCount').textContent = '0 / 200';
+  // 古いものは60件を超えたら自分の分から消す
+  const mine = docsBy('msg:').filter(m => m.by === ME).sort((a, b) => a.at - b.at);
+  if (docsBy('msg:').length > 60 && mine.length) del(mine[0].key);
+};
+function renderMsgs() {
+  const ms = docsBy('msg:').sort((a, b) => b.at - a.at);
+  $('#msgList').innerHTML = ms.length ? ms.map(m => { const p = P[m.by] || PEOPLE[0];
+    return `<div class="post" style="--c:${p.color}"><img class="av" src="${p.img}" alt="">
+      <div class="body"><div class="meta"><b>${esc(p.name)}</b>　${ago(m.at)}</div><div class="txt">${linkify(m.text)}</div>
+      ${m.by === ME ? `<div class="acts"><button class="mini del" data-del="${m.key}">🗑 消す</button></div>` : ''}</div></div>`; }).join('')
+    : '<div class="empty">静かです。モアイしかいません。</div>';
+}
+$('#msgList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b && confirm('消しますか？')) del(b.dataset.del); });
+
+/* ---------- 05 乾杯 ---------- */
+let audioCtx = null;
+function ac() { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function clink() {
+  try { const c = ac(), t = c.currentTime;
+    [1760, 2637, 3520, 4186].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * (1 + Math.random() * .01);
+      g.gain.setValueAtTime(0.0001, t + i * .012); g.gain.exponentialRampToValueAtTime(.18 / (i + 1), t + i * .012 + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+      o.connect(g).connect(c.destination); o.start(t + i * .012); o.stop(t + 1); });
+  } catch {}
+}
+function bell() {
+  try { const c = ac(), t = c.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t + i * .11); g.gain.exponentialRampToValueAtTime(.15, t + i * .11 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .11 + 1.2);
+      o.connect(g).connect(c.destination); o.start(t + i * .11); o.stop(t + i * .11 + 1.3); });
+  } catch {}
+}
+let myKanpai = +(localStorage.getItem('osb-kanpai') || 0);
+function renderKanpai() {
+  $('#kanpaiNum').textContent = (state.counters.kanpai || 0).toLocaleString() + ' 回';
+  $('#kanpaiMine').textContent = myKanpai ? `（うち あなた ${myKanpai}回）` : '';
+}
+$('#kanpaiBtn').onclick = async e => {
+  const b = e.currentTarget; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+  clink(); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 40);
+  myKanpai++; localStorage.setItem('osb-kanpai', myKanpai);
+  state.counters.kanpai = (state.counters.kanpai || 0) + 1; renderKanpai();
+  myKanpaiPending++;
+  try { await api('POST', '/api/count/kanpai'); myKanpaiAcked++; } catch {}
+  myKanpaiPending--;
+  const lines = ['かんぱーい！', 'まだ日程も決まってないのに！', 'モアイも乾杯しています', '泡が銀河になりました', '前のめり、いいですね', 'おしゃれな乾杯です'];
+  if (myKanpai % 5 === 0) toast(lines[(myKanpai / 5) % lines.length]);
+};
+
+/* 紙吹雪 */
+function burst(x, y, n = 50) {
+  const colors = ['#ffd36b', '#ff3ea5', '#5cffd6', '#b13cff', '#fff'];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('i'); el.className = 'confetti';
+    el.style.background = colors[i % colors.length]; el.style.left = x + 'px'; el.style.top = y + 'px';
+    document.body.appendChild(el);
+    const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
+    const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 200;
+    el.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy + 500}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }],
+      { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => el.remove();
+  }
+}
+
+/* ---------- 06 運勢 ---------- */
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function renderFortune() {
+  if (!ME) return;
+  const h = hash(ME + todayStr);
+  const pick = (arr, k) => arr[(h >>> k) % arr.length];
+  const RANK = ['大吉', '中吉', '小吉', '吉', '末吉', '超吉', '寿司吉', 'モアイ吉'];
+  const MENU = ['だし巻き玉子', 'ホッケ', 'ザンギ', '締めのラーメン', 'ポテトサラダ', 'タコわさ', '焼きおにぎり', 'いかめし', '謎の創作料理'];
+  const ITEM = ['ミラーボール', '片方だけの手袋', 'サングラス（夜でも）', '毛皮のストール', '金色の矢', '小さな村', '金魚鉢', 'レシートの裏'];
+  const ADV = ['乾杯の音頭は短めに。3秒で十分です。', '2軒目のことは2軒目で考えましょう。', '「とりあえず」と言うと運気が上がります。',
+    '今日は早めに○をつけると吉。', 'おしゃれは足元から。靴下に注意。', '会費は財布ではなく心で払う日。', 'モアイの言うことは半分だけ聞くこと。'];
+  $('#fortune').innerHTML = `<div class="rk">${pick(RANK, 0)}</div><dl>
+    <dt>対象</dt><dd>${esc(P[ME].name)}さん（${jpDate(todayStr)}）</dd>
+    <dt>ラッキーメニュー</dt><dd>${pick(MENU, 3)}</dd>
+    <dt>ラッキーアイテム</dt><dd>${pick(ITEM, 7)}</dd>
+    <dt>ひとこと</dt><dd>${pick(ADV, 11)}</dd></dl>`;
+}
+
+/* ---------- 共通 ---------- */
+let toastT = null;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
+window.osbToast = toast; window.osbBurst = burst; window.osbClink = clink;
+function renderMe() {
+  const p = P[ME]; const c = $('#meChip');
+  if (!p) { c.hidden = true; return; }
+  c.hidden = false; c.innerHTML = `<img src="${p.img}" alt="">${esc(p.name)}さん ⇄`;
+}
+function renderAll() { renderMe(); renderInfo(); renderCal(); renderShops(); renderMsgs(); renderKanpai(); renderFortune(); }
+// タブバーの現在地
+const secs = ['annai', 'nittei', 'omise', 'hitokoto', 'kanpai'].map(id => document.getElementById(id));
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => io.observe(s));
+// カードを指でかたむける
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+  el.addEventListener('pointerleave', () => el.style.transform = '');
+});
+
+function start() {
+  renderTicker(); renderAll();
+  if (!ME || !P[ME]) showWho();
+  pull().then(loop);
+  setInterval(() => { if (loaded) { renderShops(); renderMsgs(); } }, 60000);
+}
+// 起動：#k=合言葉 つきで開いたら覚えて消す
+(function boot() {
+  const m = location.hash.match(/k=([^&]+)/);
+  if (m) { PASS = decodeURIComponent(m[1]); localStorage.setItem('osb-pass', PASS); history.replaceState(null, '', location.pathname + location.search); }
+  renderTicker();
+  if (!PASS) { showGate(); return; }
+  api('GET', '/api/ping').then(() => start()).catch(err => { if (err.message !== '401') { start(); setLive(false); } });
+})();
+</script>
+
+<script type="module">
+/* ======================================================================
+   3D：ミラーボール・サングラスのモアイ・空飛ぶジョッキと寿司・3人の紳士
+   ====================================================================== */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('stage');
+const hero = document.getElementById('top');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x14061f, 14, 34);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+camera.position.set(0, 0.4, 8);
+
+scene.add(new THREE.AmbientLight(0x8855ff, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 6); scene.add(key);
+const lights = [0xff3ea5, 0x5cffd6, 0xffd36b].map((c, i) => { const l = new THREE.PointLight(c, 30, 12); scene.add(l); return l; });
+
+const clickable = [];
+const quips = new Map();
+function tag(obj, lines) { obj.traverse(o => { if (o.isMesh) o.userData.root = obj; }); clickable.push(obj); quips.set(obj, lines); }
+
+/* ミラーボール */
+const ballGroup = new THREE.Group(); scene.add(ballGroup);
+const ballGeo = new THREE.SphereGeometry(1.15, 30, 20);
+const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.12, flatShading: true }));
+ballGroup.add(ball);
+const string = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 6), new THREE.MeshBasicMaterial({ color: 0x999999 }));
+string.position.y = 4.1; ballGroup.add(string);
+// 光の帯
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const beams = new THREE.Group(); ballGroup.add(beams);
+for (let i = 0; i < 10; i++) {
+  const b = new THREE.Mesh(new THREE.ConeGeometry(0.35, 9, 12, 1, true), beamMat.clone());
+  b.material.color.setHSL(i / 10, 1, 0.65);
+  b.geometry.translate(0, -4.5, 0);
+  b.rotation.set(Math.random() * Math.PI * 2, Math.random() * Math.PI * 2, 0);
+  beams.add(b);
+}
+tag(ballGroup, ['ミラーボール「月の代役は疲れる」', 'ミラーボール「全員の顔が平等に光ります」', 'ミラーボール「くるくる」', 'ミラーボール「日程、早く決めて」']);
+
+/* サングラスのモアイ */
+const stone = new THREE.MeshStandardMaterial({ color: 0x8c8278, roughness: 0.95, flatShading: true });
+const moai = new THREE.Group();
+const head = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, 0.8, 2, 3, 2), stone); moai.add(head);
+const brow = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.18, 0.9), stone); brow.position.set(0, 0.35, 0.03); moai.add(brow);
+const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.16, 0.6, 4), stone); nose.position.set(0, 0.0, 0.47); nose.rotation.x = -0.15; moai.add(nose);
+const chin = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.3, 0.85), stone); chin.position.set(0, -0.68, 0.05); moai.add(chin);
+const lip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.1), new THREE.MeshStandardMaterial({ color: 0x5e554d })); lip.position.set(0, -0.42, 0.43); moai.add(lip);
+for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.7, 0.25), stone); ear.position.set(s * 0.5, 0.05, -0.05); moai.add(ear); }
+const glass = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.9, roughness: 0.05 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xffc845, metalness: 1, roughness: 0.2 });
+for (const s of [-1, 1]) {
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 28), glass); lens.rotation.x = Math.PI / 2; lens.position.set(s * 0.22, 0.2, 0.47); moai.add(lens);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.025, 8, 28), gold); rim.position.set(s * 0.22, 0.2, 0.49); moai.add(rim);
+}
+const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, 0.025), gold); bridge.position.set(0, 0.24, 0.5); moai.add(bridge);
+const fur = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.2, 10, 24), new THREE.MeshStandardMaterial({ color: 0xff8fc8, roughness: 1, flatShading: true }));
+fur.rotation.x = Math.PI / 2; fur.scale.set(1, 0.85, 1); fur.position.y = -0.9; moai.add(fur);
+scene.add(moai);
+tag(moai, ['モアイ「会費は割り勘で」', 'モアイ「このサングラス、度が入ってます」', 'モアイ「わたしも参加でいいですか」', 'モアイ「おしゃれは我慢」', 'モアイ「……（無言の圧）」']);
+
+/* ジョッキ */
+const mug = new THREE.Group();
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.28, clearcoat: 1 });
+const outer = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 1.1, 28, 1, true), glassMat); mug.add(outer);
+const beer = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.35, 0.9, 28), new THREE.MeshStandardMaterial({ color: 0xffa51f, emissive: 0x7a3d00, roughness: 0.3, transparent: true, opacity: 0.92 }));
+beer.position.y = -0.08; mug.add(beer);
+const foamMat = new THREE.MeshStandardMaterial({ color: 0xfffbf0, roughness: 0.9 });
+for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.15 + Math.random() * 0.08, 12, 10), foamMat); const a = i / 9 * Math.PI * 2; f.position.set(Math.cos(a) * 0.26, 0.5 + Math.random() * 0.08, Math.sin(a) * 0.26); mug.add(f); }
+const foamTop = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10), foamMat); foamTop.position.y = 0.6; mug.add(foamTop);
+const handle = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.06, 10, 20, Math.PI), glassMat); handle.rotation.z = -Math.PI / 2; handle.position.x = 0.42; mug.add(handle);
+scene.add(mug);
+tag(mug, ['ジョッキ「雲じゃないです」', 'ジョッキ「とりあえず、わたし」', 'ジョッキ「泡は7:3でお願いします」']);
+
+/* にぎり寿司（3かん） */
+const sushis = [];
+const rice = new THREE.MeshStandardMaterial({ color: 0xfffaf2, roughness: 0.85 });
+const fishMats = [0xff7a52, 0xe8344f, 0xffd24a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.05 }));
+for (let i = 0; i < 3; i++) {
+  const g = new THREE.Group();
+  const r = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), rice); r.scale.set(1, 0.42, 0.55); g.add(r);
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 12), fishMats[i]); f.scale.set(1.05, 0.16, 0.6); f.position.y = 0.2; g.add(f);
+  if (i === 2) { const nori = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.4, 0.62), new THREE.MeshStandardMaterial({ color: 0x14231a })); nori.position.y = 0.12; g.add(nori); }
+  g.scale.setScalar(0.7); scene.add(g); sushis.push(g);
+  tag(g, ['寿司「空を飛ぶ理由は聞かないで」', '寿司「わさび抜きでお願いします」', '寿司「回るのは得意です」']);
+}
+
+/* 3人の紳士（ビルボード） */
+const loader = new THREE.TextureLoader();
+const avatars = [['img/avatar-yano.png', '矢野'], ['img/avatar-murakami.png', '村上'], ['img/avatar-miura.png', '三浦']].map(([src, name], i) => {
+  const m0 = { aspect: 0.7 };
+  const tex = loader.load(src, t => { m0.aspect = t.image.width / t.image.height; }); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.55), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, fog: false }));
+  m.userData.ar = m0; scene.add(m);
+  tag(m, [`${name}「おしゃれですね、と言われたい」`, `${name}「その日はたぶん空いてます」`, `${name}「乾杯の準備はできている」`, `${name}「ここにいます」`]);
+  return m;
+});
+
+/* 星とグリッドの床 */
+const starGeo = new THREE.BufferGeometry();
+const pts = new Float32Array(900 * 3);
+for (let i = 0; i < pts.length; i += 3) { pts[i] = (Math.random() - 0.5) * 60; pts[i + 1] = Math.random() * 30 - 4; pts[i + 2] = -Math.random() * 30 - 2; }
+starGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.8 }));
+scene.add(stars);
+const grid = new THREE.GridHelper(80, 60, 0xff3ea5, 0x7a2cc0); grid.position.y = -3.2; grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+
+/* レイアウト（縦長スマホでは寄せる） */
+let narrow = false;
+function resize() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  narrow = w / h < 0.8;
+  camera.position.z = narrow ? 10.5 : 8;
+}
+addEventListener('resize', resize); resize();
+
+/* 指・傾きで視点がゆれる */
+let tx = 0, ty = 0;
+addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; });
+addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); });
+
+/* タップで反応 */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const jumps = new Map();
+canvas.addEventListener('click', e => {
+  const r = canvas.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(clickable, true).find(h => h.object.userData.root || clickable.includes(h.object));
+  if (!hit) return;
+  const root = hit.object.userData.root || hit.object;
+  const lines = quips.get(root); window.osbToast?.(lines[Math.floor(Math.random() * lines.length)]);
+  jumps.set(root, performance.now());
+  window.osbClink?.(); window.osbBurst?.(e.clientX, e.clientY, 24);
+  if (root === ballGroup) spinBoost = 8;
+});
+
+/* 動かす */
+let visible = true, spinBoost = 0;
+new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(hero);
+const clock = new THREE.Clock();
+function jumpY(obj, now) { const t0 = jumps.get(obj); if (!t0) return 0; const t = (now - t0) / 600; if (t > 1) { jumps.delete(obj); return 0; } return Math.sin(t * Math.PI) * 0.8; }
+function jumpSpin(obj, now) { const t0 = jumps.get(obj); if (!t0) return 0; const t = Math.min(1, (now - t0) / 600); return t * Math.PI * 2; }
+function animate() {
+  requestAnimationFrame(animate);
+  if (!visible || document.hidden) return;
+  const t = clock.getElapsedTime(), now = performance.now();
+  spinBoost *= 0.96;
+  const by = narrow ? 0.6 : 0.3;
+  ballGroup.position.set(0, by + Math.sin(t * 0.8) * 0.08 + jumpY(ballGroup, now) * 0.3, 0);
+  ball.rotation.y = t * 0.5 + spinBoost * t * 0.1; beams.rotation.y = t * 0.5 + spinBoost * t * 0.1; beams.rotation.z = Math.sin(t * 0.3) * 0.3;
+  beams.children.forEach((b, i) => b.material.opacity = 0.05 + 0.05 * Math.sin(t * 2 + i));
+  lights.forEach((l, i) => { const a = t * 0.9 + i * 2.1; l.position.set(Math.cos(a) * 3, Math.sin(a * 1.3) * 2, Math.sin(a) * 3 + 1); });
+
+  const mx = narrow ? -1.4 : -3.4, my = narrow ? -2.1 : -0.8;
+  moai.position.set(mx, my + Math.sin(t * 1.1) * 0.15 + jumpY(moai, now), 0.5);
+  moai.rotation.y = 0.45 + Math.sin(t * 0.5) * 0.25 + jumpSpin(moai, now); moai.rotation.z = Math.sin(t * 0.7) * 0.06;
+  moai.scale.setScalar(narrow ? 0.85 : 1);
+
+  mug.position.set(narrow ? 1.5 : 3.4, (narrow ? -2.2 : -0.6) + Math.sin(t * 1.3 + 1) * 0.18 + jumpY(mug, now), 0.3);
+  mug.rotation.set(Math.sin(t * 0.8) * 0.2, t * 0.6 + jumpSpin(mug, now), Math.sin(t) * 0.15 + 0.15);
+  mug.scale.setScalar(narrow ? 0.8 : 1);
+
+  sushis.forEach((s, i) => {
+    const a = t * 0.35 + i * (Math.PI * 2 / 3);
+    const R = narrow ? 2.6 : 4.5;
+    s.position.set(Math.cos(a) * R, (narrow ? 2.6 : 2.3) + Math.sin(t + i) * 0.3 + jumpY(s, now), Math.sin(a) * 1.5 - 2);
+    s.rotation.set(0.3, -a + jumpSpin(s, now), Math.sin(t + i) * 0.2);
+  });
+  avatars.forEach((m, i) => {
+    const a = -t * 0.45 + i * (Math.PI * 2 / 3);
+    const R = narrow ? 1.95 : 2.4;
+    m.position.set(Math.cos(a) * R, by + Math.sin(a * 2 + t) * 0.25 + jumpY(m, now), Math.sin(a) * R);
+    m.quaternion.copy(camera.quaternion);
+    m.rotateZ(Math.sin(t * 2 + i) * 0.08 + jumpSpin(m, now));
+    const s = (narrow ? 1.0 : 1.1) * (0.85 + 0.15 * (Math.sin(a) + 1) / 2); m.scale.set(s * m.userData.ar.aspect * 1.55, s, s);
+  });
+  stars.rotation.y = t * 0.01;
+  grid.position.z = (t * 1.2) % (80 / 60);
+
+  camera.position.x += (tx * 0.8 - camera.position.x) * 0.04;
+  camera.position.y += (0.4 - ty * 0.5 - camera.position.y) * 0.04;
+  camera.lookAt(0, narrow ? 0.2 : 0, 0);
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
